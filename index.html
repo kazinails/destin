@@ -249,9 +249,9 @@ footer{font-size:13px}
 @keyframes a2up{from{transform:translateY(30px);opacity:0}}@keyframes a2b{50%{transform:translateY(5px)}}
 @media (prefers-reduced-motion:reduce){#a2hs,#a2hs .dn{animation:none}}
 /* 签飞到中间放大定格（Claire 11-27 选 A） */
-#qzoom{position:fixed;inset:0;z-index:9000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:rgba(20,12,7,.62);background:color-mix(in srgb,var(--bg) 80%,transparent);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);opacity:0;transition:opacity .3s;cursor:pointer}
+#qzoom{position:fixed;inset:0;z-index:9000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:rgba(20,12,7,.62);background:color-mix(in srgb,var(--bg) 80%,transparent);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);opacity:0;transition:opacity .5s ease;cursor:pointer}
 #qzoom.on{opacity:1}
-#qzoom .qbig{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:space-between;box-sizing:border-box;border-radius:999px 999px 14px 14px;background:linear-gradient(90deg,#b88d4f,#e3c387 30%,#f1dcaa 48%,#dcb878 70%,#a77a3f);border:1px solid #8a6434;box-shadow:0 18px 50px rgba(0,0,0,.45),inset 0 0 0 3px rgba(255,255,255,.08);color:#2a170b;font-family:KaiTi,STKaiti,"Kaiti SC","Kaiti TC",BiauKai,"AR PL UKai CN","Noto Serif SC","Songti SC",serif;font-weight:700;will-change:transform}
+#qzoom .qbig{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:space-between;box-sizing:border-box;border-radius:999px 999px 14px 14px;background:linear-gradient(90deg,#b88d4f,#e3c387 30%,#f1dcaa 48%,#dcb878 70%,#a77a3f);border:1px solid #8a6434;box-shadow:0 0 34px 6px rgba(241,201,106,.45),0 18px 50px rgba(0,0,0,.35),inset 0 0 0 3px rgba(255,255,255,.08);color:#2a170b;font-family:KaiTi,STKaiti,"Kaiti SC","Kaiti TC",BiauKai,"AR PL UKai CN","Noto Serif SC","Songti SC",serif;font-weight:700;will-change:transform}
 #qzoom .qbig::before{content:"";position:absolute;left:0;right:0;top:0;height:7%;border-radius:999px 999px 0 0;background:#c2412c}
 #qzoom .qbig>div{display:flex;flex-direction:column;align-items:center;flex-shrink:0;line-height:1.06}
 #qzoom .qbig>div>i{font-style:normal;display:block}
@@ -259,19 +259,23 @@ footer{font-size:13px}
 #qzoom .qb-l{color:#fff6e6;background:#b0261b;border-radius:6px;box-shadow:inset 0 0 0 2px rgba(255,230,190,.5)}
 #qzoom .qside{max-width:88vw;text-align:center;font:600 15px/1.35 Georgia,"Times New Roman",serif;color:var(--ink);opacity:.92}
 #qzoom .qskip{font-size:12px;color:var(--soft)}
+#qres.qfade{animation:qfi .7s ease both}
+@keyframes qfi{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){#qres.qfade{animation:none}}
 
     .tubewrap{height:375px;align-items:flex-end}
     .tube{width:150px;height:285px}
     .tube svg.qt{display:block;width:150px;height:285px;position:relative;z-index:1;overflow:visible}
     .tube .sk{transform-box:fill-box}
+    .tube.shake{animation:sh .38s ease-in-out 4}
     .tube.shake .sk{animation:jig .19s ease-in-out var(--d) 8 alternate}
-    @keyframes jig{from{transform:translateY(0)}to{transform:translateY(calc(var(--j) * -1))}}
-    @keyframes sh{0%,100%{transform:rotate(0)}25%{transform:rotate(-9deg)}75%{transform:rotate(8deg)}}
+    @keyframes jig{from{transform:translateY(0)}to{transform:translateY(calc(var(--j) * -.5))}}
+    @keyframes sh{0%,100%{transform:rotate(0)}25%{transform:rotate(-4.5deg)}75%{transform:rotate(4deg)}}
     .tube .stick{top:12px;width:16px;height:205px;margin-left:-8px;padding-top:20px;z-index:2;border:0;border-radius:8px 8px 3px 3px;background:linear-gradient(#c2412c 0 15px,transparent 15px),linear-gradient(90deg,#b98d52,#f0d79c 45%,#c39550);color:#7a1c12;font-size:12px;box-shadow:0 2px 6px rgba(0,0,0,.25);transform-origin:50% 100%}
-    .tube .stick.out{animation:po2 1.2s cubic-bezier(.3,.7,.4,1) forwards}
+    .tube .stick.out{animation:po2 .8s cubic-bezier(.45,0,.55,1) forwards}
     .tube .stick.shown{opacity:1;transform:translate(64px,50px) rotate(-9deg)}
-    @keyframes po2{0%{opacity:1;transform:translate(0,0);clip-path:inset(0 0 45% 0)}38%{transform:translate(0,-96px);clip-path:inset(0 0 0 0)}55%{transform:translate(26px,-90px) rotate(4deg)}82%{transform:translate(62px,46px) rotate(-9deg)}91%{transform:translate(64px,54px) rotate(-9deg)}100%{opacity:1;transform:translate(64px,50px) rotate(-9deg);clip-path:inset(0 0 0 0)}}
-    @media (prefers-reduced-motion:reduce){.tube.shake .sk{animation:none}.tube .stick.out{animation:none;opacity:1;transform:translate(64px,50px) rotate(-9deg)}}
+    @keyframes po2{0%{opacity:1;transform:translate(0,0);clip-path:inset(0 0 91px 0)}100%{opacity:1;transform:translate(0,-80px) rotate(-4deg);clip-path:inset(0 0 11px 0)}}
+    @media (prefers-reduced-motion:reduce){.tube.shake,.tube.shake .sk{animation:none}.tube .stick.out{animation:none;opacity:1;transform:translate(64px,50px) rotate(-9deg)}}
     </style>
 </head>
 <body>
@@ -1054,8 +1058,8 @@ const _drawQianF=drawQian;drawQian=function(){
   _drawQianF();};
 $("qgo").addEventListener("click",()=>drawQian());
 $("tube").addEventListener("click",()=>drawQian());
-// 签飞到屏幕中间放大，定格约 1.8 秒再翻到结果（Claire 11-27 选 A；签面竖排：第X签 → 签题 → 吉凶）
-const QTFR=["La vérité éclate au grand jour","Un sauveur au bon moment","Après la chute, la réussite","Le sage accepte enfin d'aider","La ruse du sage patient","La colère mène à la défaite","L'amour après les épreuves","Le retour heureux à la maison","Trop fier, encerclé de partout","Le juste trahi par les jaloux","Un ami habile ouvre la porte","Le pauvre qui devient grand","Du feu sur la route","Le serment de trois amis","Savoir attendre son heure","Un rêve qui avertit","La fidélité mise à l'épreuve","Rattraper le talent qui s'en va","Partir léger, sans regret","Fidèle, même loin de chez soi","Tout quitter pour retrouver sa mère","Le roi qui honore le sage","Méprisé, il ne renonce pas","Un héros vient au secours","La fille courageuse","De la grotte au premier rang","Apprendre auprès d'un maître","L'orgueil qui refuse une seconde chance","Le sage dans la difficulté","Le messager au grand cœur","Le long voyage vers la sagesse","Des frères devenus ennemis","Le piège devenu mariage","Échapper de justesse au danger","Les amis enfin réunis","La rencontre d'un vrai maître","Le prince déguisé trouve l'amour","L'amitié qui pardonne tout","Une flèche pour la paix","Une vieillesse heureuse et fêtée","L'amour caché sous un déguisement","Des larmes qui font tomber un mur","Le petit chef devenu roi","La rencontre de deux amoureux","Un malheur peut être une chance","Le juge sage devient ministre","Patienter dans les jours difficiles","Trop pressé, pris au piège","Une réponse pleine d'esprit","Le courage plus fort que la peur","Le sage se repose et se prépare","Une vie simple et sage","Le retour triomphant","Toute une vie dans un rêve","Le rendez-vous manqué","Partir au sommet du succès","Un amour sous la pluie","Rebelle par sens de l'honneur","Le cœur pur récompensé","Choisir une vie paisible"];
+// 签从筒里慢慢升起 0.8 秒，再柔和转正放大到中间 1 秒（缓入缓出，不弹跳），定格 1.8 秒，结果页淡入（Claire 11-27 要温柔）（Claire 11-27 选 A；签面竖排：第X签 → 签题 → 吉凶）
+const QTFR=["La vérité éclate au grand jour", "Le courage qui protège", "Après la chute, la réussite", "Le sage accepte enfin d'aider", "La ruse du sage patient", "La colère mène à la défaite", "L'amour après les épreuves", "Le retour heureux à la maison", "Trop fier, encerclé de partout", "Le juste trahi par les jaloux", "Un ami habile ouvre la porte", "Le pauvre qui devient grand", "Du feu sur la route", "L'amitié jurée", "Savoir attendre son heure", "Un rêve qui avertit", "La fidélité mise à l'épreuve", "Rattraper le talent qui s'en va", "Partir léger, sans regret", "Fidèle, même loin de chez soi", "Tout quitter pour retrouver sa mère", "Le roi qui honore le sage", "Méprisé, il ne renonce pas", "Un héros vient au secours", "La fille courageuse", "De la grotte au premier rang", "Apprendre auprès d'un maître", "L'orgueil qui refuse une seconde chance", "Le sage dans la difficulté", "Le messager au grand cœur", "Le long voyage vers la sagesse", "Des frères devenus ennemis", "Le piège devenu mariage", "Échapper de justesse au danger", "Les amis enfin réunis", "La rencontre d'un vrai maître", "Le prince déguisé trouve l'amour", "L'amitié qui pardonne tout", "Une flèche pour la paix", "Une vieillesse heureuse et fêtée", "L'amour caché sous un déguisement", "Des larmes qui font tomber un mur", "Le petit chef devenu roi", "La rencontre de deux amoureux", "Un malheur peut être une chance", "Le juge sage devient ministre", "Patienter dans les jours difficiles", "Trop pressé, pris au piège", "Une réponse pleine d'esprit", "Le courage plus fort que la peur", "Le sage se repose et se prépare", "Une vie simple et sage", "Le retour triomphant", "Toute une vie dans un rêve", "Le rendez-vous manqué", "Partir au sommet du succès", "Un amour sous la pluie", "Rebelle par sens de l'honneur", "Le cœur pur récompensé", "Choisir une vie paisible"];
 // 法语签题：说出意思的短标题（不用拼音、不直译人名，Claire 11-27）；吉凶用法国人懂的词
 QIAN.forEach(q=>{q.title_zh=q.title_zh.replace(/（[^）]*）/g,"");if(QTFR[q.n-1])q.title_fr=QTFR[q.n-1];});
 // 法语典故讲明白（Claire 11-27）：人名第一次出现加身份、少用专有名词、最后一句「Ce que ça veut dire pour toi」
@@ -1088,18 +1092,18 @@ function qZoom(q,done){
    +'<div class="qb-l" style="font-size:'+fL+'px;padding:'+Math.round(fL*.25)+'px '+Math.round(fL*.18)+'px">'+vt(q.level+'签')+'</div></div>'
    +'<div class="qside"></div>';
   ov.querySelector(".qside").textContent=side;
-  document.body.appendChild(ov);const big=ov.querySelector(".qbig");
-  let fin=false;const end=()=>{if(fin)return;fin=true;clearTimeout(tm);ov.classList.remove("on");setTimeout(()=>ov.remove(),320);done();};
+  document.body.appendChild(ov);setTimeout(()=>{$("stick").style.visibility="hidden";},40);const big=ov.querySelector(".qbig");
+  let fin=false;const end=()=>{if(fin)return;fin=true;clearTimeout(tm);ov.classList.remove("on");setTimeout(()=>{ov.remove();$("stick").style.visibility="";},500);done();};
   ov.addEventListener("click",()=>{if(Date.now()-t0>500)end();});
   const t0=Date.now();requestAnimationFrame(()=>ov.classList.add("on"));
   const sr=$("stick").getBoundingClientRect(),br=big.getBoundingClientRect();
   if(!RM&&sr.height>0&&big.animate){
     const dx=(sr.left+sr.width/2)-(br.left+br.width/2),dy=(sr.top+sr.height/2)-(br.top+br.height/2),s=Math.max(sr.height/br.height,.08);
-    big.animate([{transform:"translate("+dx+"px,"+dy+"px) scale("+s+") rotate(-9deg)"},{transform:"translate(0,-14px) scale(1.04) rotate(2deg)",offset:.75},{transform:"none"}],{duration:750,easing:"cubic-bezier(.2,.8,.25,1)"});}
-  const tm=setTimeout(end,(RM?0:750)+1800);
+    big.animate([{transform:"translate("+dx+"px,"+dy+"px) scale("+s+") rotate(-4deg)"},{transform:"none"}],{duration:1000,easing:"cubic-bezier(.45,0,.55,1)"});}
+  const tm=setTimeout(end,(RM?0:1000)+1800);
 }
 const _showQianZ=showQian;showQian=function(s){
-  if(s===true){const d=dget().qian,q=d&&QIAN.find(x=>x.n===d.n);if(q&&!$("qzoom")){qBusy=true;qZoom(q,()=>{qBusy=false;_showQianZ(true);qFace();});return;}}
+  if(s===true){const d=dget().qian,q=d&&QIAN.find(x=>x.n===d.n);if(q&&!$("qzoom")){qBusy=true;qZoom(q,()=>{qBusy=false;const r=$("qres");r.classList.remove("qfade");void r.offsetWidth;r.classList.add("qfade");_showQianZ(true);qFace();});return;}}
   _showQianZ(s);qFace();};
 // 结果页标题和签面一致：中文 第X签 · 干支；法语 N° X（干支对法国人没意义，不放）
 function qFace(){const d=dget().qian,q=d&&QIAN.find(x=>x.n===d.n);if(!q)return;
