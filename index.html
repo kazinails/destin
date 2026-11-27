@@ -916,6 +916,7 @@ finish=function(){
     $("rd").innerHTML=(H.full?block((zh?"卦辞":"Le jugement")+" · "+H.name,judg(H)):"")+'<p class="small center">'+t("soon")+'</p>';
     $("ylong").innerHTML="";
   }
+  setTimeout(()=>{const o=$("out");if(o)window.scrollTo({top:Math.max(0,o.getBoundingClientRect().top+scrollY-24),behavior:RM?"auto":"smooth"});},400);
 };
 const _applyLangL=applyLang;
 applyLang=function(){_applyLangL();renderYTopics();};
