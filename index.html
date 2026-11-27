@@ -1613,6 +1613,10 @@ renderAlmanac=function(){
 };
 renderAlmanac();
 
+UI.priv=["Pour le divertissement uniquement. Ta date reste sur ton téléphone (pour ne pas la retaper) : rien n'est envoyé.","仅供娱乐。生日只记在你手机上（下次不用再输），不上传。"];if(typeof applyLang==="function")applyLang();
+// 记住生日（Claire 店员反馈 11-27）：第一次算出后存本机；下次打开自动填进并显示结果；存不了（隐私窗口）照常能用
+const _revealBD=reveal;reveal=function(q){_revealBD(q);if(ME&&ME.bd){try{localStorage.setItem("destin_bd",ME.bd);localStorage.setItem("destin_sex",SEX);}catch(e){}}};
+try{const v=localStorage.getItem("destin_bd");if(v&&/^\d{4}-\d{2}-\d{2}$/.test(v)){$("bd").value=v;const sx=localStorage.getItem("destin_sex");if(sx==="f"||sx==="m")setSex(sx);reveal(true);if(typeof renderDay==="function")renderDay();}}catch(e){}
 // 启动
 ckLang();luckyAll();
 {const c=ckGet();if(c==="y"){gaLoad();track("app_open");}else if(c!=="n"){setTimeout(ckShow,RM?0:2600);}}
