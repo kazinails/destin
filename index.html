@@ -981,7 +981,7 @@ const LUCK=[
 function dayNum(){const n=new Date();return Math.floor(Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())/864e5);}
 function lucky(where,salt){const box=$(where);if(!box)return;let el=box.querySelector(".lucky");
   if(!el){el=document.createElement("div");el.className="lucky";const ag=where==="out"?$("again"):null;if(ag)box.insertBefore(el,ag);else box.appendChild(el);}
-  const L=LUCK[((dayNum()*7+(salt|0))%LUCK.length+LUCK.length)%LUCK.length],z=Z();
+  const L=LUCK[((dayNum()*7)%LUCK.length+LUCK.length)%LUCK.length],z=Z();/* 同一天各页同一个幸运色 */
   el.innerHTML='<span class="sw" style="background:'+L[0]+'"></span><span class="tx"><b>'+(z?"今日幸运颜色":"Ta couleur porte-bonheur du jour")+'</b>'+(z?L[1]:L[2])+'</span>';}
 function luckyAll(){
   if(!$("res").classList.contains("hide"))lucky("res",ME&&ME.i!=null?ME.i:1);
