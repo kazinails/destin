@@ -227,6 +227,25 @@ footer{font-size:13px}
 #consent button{margin:0;padding:10px 12px;font-size:15px;flex:1}
 #consent button.ghost{background:transparent}
 .cklink{display:block;margin:-6px auto 18px;text-align:center;font-size:12px;color:var(--soft);background:none;border:0;padding:4px;width:auto;text-decoration:underline;font-weight:400;letter-spacing:0}
+#playnow{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin:2px 0 10px;font-size:14px;color:var(--soft)}
+#pntx b{color:var(--accent)}
+#instbtn{margin:0;width:auto;padding:8px 16px;font-size:14px;border:0;border-radius:999px;color:#2a1a08;font-weight:700;letter-spacing:.02em;background:linear-gradient(135deg,#f7dc8f,#d9a441 55%,#f0c766);box-shadow:0 3px 10px rgba(160,110,20,.35),inset 0 0 0 1px rgba(255,255,255,.5)}
+#instbtn[hidden]{display:none}
+#iabar{position:sticky;top:0;z-index:85;display:flex;align-items:center;gap:8px;margin:-8px -8px 8px;padding:9px 40px 9px 12px;background:#1c120c;color:#f8ead0;font-size:13px;line-height:1.4;border-bottom:2px solid #d9a441}
+#iabar .ar{flex:none;width:30px;height:30px;color:#f1c96a}
+#iabar .tx{flex:1}#iabar b{color:#f1c96a}
+#iabar .x,#a2hs .x{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:30px;height:30px;margin:0;padding:0;border:0;background:none;color:inherit;font-size:20px;line-height:30px;opacity:.75}
+#a2hs{position:fixed;left:10px;right:10px;bottom:calc(40px + env(safe-area-inset-bottom));z-index:95;max-width:440px;margin:0 auto;background:var(--card);color:var(--ink);border:1.5px solid #d9a441;border-radius:16px;padding:14px 14px 12px;box-shadow:0 10px 30px rgba(0,0,0,.3);animation:a2up .35s ease-out}
+#a2hs .x{top:18px;transform:none;color:var(--soft)}
+#a2hs h4{margin:0 30px 10px 0;font-size:15px;color:var(--accent)}
+#a2hs ol{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+#a2hs li{display:flex;align-items:center;gap:10px;font-size:14px;line-height:1.35}
+#a2hs .n{flex:none;width:22px;height:22px;border-radius:50%;background:#d9a441;color:#2a1a08;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center}
+#a2hs .ic{flex:none;width:34px;height:34px;border-radius:9px;background:#fff;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:#147efb}
+#a2hs .ic svg{width:22px;height:22px}#a2hs .ic.t{width:auto;padding:0 9px;font-weight:700;font-size:13px}
+#a2hs .dn{position:absolute;left:50%;bottom:-30px;width:28px;height:28px;margin-left:-14px;color:#d9a441;animation:a2b 1s ease-in-out infinite}
+@keyframes a2up{from{transform:translateY(30px);opacity:0}}@keyframes a2b{50%{transform:translateY(5px)}}
+@media (prefers-reduced-motion:reduce){#a2hs,#a2hs .dn{animation:none}}
 </style>
 </head>
 <body>
@@ -239,6 +258,7 @@ footer{font-size:13px}
     <div class="lang"><button id="lfr" class="lb">Français</button><button id="lzh" class="lb">中文</button></div>
   </div>
   <p class="tag" data-t="tag"></p>
+<div id="playnow"><span id="pntx"></span><button id="instbtn" type="button" hidden></button></div>
   <svg class="cloudline" width="220" height="16" viewBox="0 0 220 16" aria-hidden="true"><g fill="none" stroke="var(--gold)" stroke-width="1.4" stroke-linecap="round"><path d="M0 8H78"/><path d="M142 8H220"/><path d="M84 11c-4 0-4-6 0-6 2 0 3 2 3 3 0-4 6-5 8-1 1-3 6-3 7 0 2-3 7-2 7 2 2-2 5-1 5 2s-3 3-5 2H84z" stroke="var(--accent)"/></g></svg>
 </header>
 
@@ -945,7 +965,47 @@ $("toss").addEventListener("click",toss);
 TABS.forEach(x=>$("t-"+x).addEventListener("click",()=>track("tab_view",{tab:x})));
 // 加到桌面
 window.addEventListener("appinstalled",()=>track("app_installed"));
-// 点去网站
+// ===== 放到桌面的引导（Claire 11-27）：不挡玩；从桌面打开的不提示
+const UA=navigator.userAgent||"",IOS=/iPhone|iPad|iPod/.test(UA)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1),AND=/Android/.test(UA);
+const INAPP=/FBAN|FBAV|FB_IAB|FB4A|FBIOS|Instagram|musical_ly|Bytedance|TikTok|trill|Messenger/i.test(UA);
+const STANDALONE=(window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||navigator.standalone===true;
+const IOS_SAFARI=IOS&&!INAPP&&!/CriOS|FxiOS|EdgiOS|OPiOS|GSA\//.test(UA);
+let bip=null;
+const IT={fr:{play:"<b>Gratuit</b> · rien à installer : touche un onglet et joue",inst:"Installer l'appli",
+  bar:IOS?"Pour l'installer, ouvre dans Safari : touche <b>⋯</b> en haut à droite → <b>« Ouvrir dans le navigateur »</b>":"Pour l'installer, ouvre dans ton navigateur : touche <b>⋮</b> en haut à droite → <b>« Ouvrir dans le navigateur »</b>",
+  h:"Ajoute Destin à ton écran d'accueil",s1:"Touche <b>Partager</b> (en bas au milieu, ou dans le menu ⋯)",s2:"Choisis <b>« Sur l'écran d'accueil »</b>",s3:"Touche <b>« Ajouter »</b>",add:"Ajouter",close:"Fermer"},
+ zh:{play:"<b>免费</b> · 不用安装，点上面任意一格就能玩",inst:"安装到手机",
+  bar:IOS?"想装到手机，请用 Safari 打开：点右上角 <b>⋯</b> → <b>「在浏览器中打开」</b>":"想装到手机，请用浏览器打开：点右上角 <b>⋮</b> → <b>「在浏览器中打开」</b>",
+  h:"把 Destin 放到手机桌面",s1:"点 <b>分享</b> 按钮（底部中间，或在 ⋯ 菜单里）",s2:"选 <b>「添加到主屏幕」</b>",s3:"点 <b>「添加」</b>",add:"添加",close:"关闭"}};
+const IT_=()=>Z()?IT.zh:IT.fr;
+const ISV={share:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5"/><path d="M8 10H6a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-9a1 1 0 0 0-1-1h-2"/></svg>',
+ plus:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8.5v7M8.5 12h7"/></svg>',
+ down:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 22 4 12h5V2h6v10h5z"/></svg>',
+ ur:'<svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 24 23 7M12 7h11v11"/></svg>'};
+function instLang(){const t=IT_();$("pntx").innerHTML=t.play;$("instbtn").textContent="⬇ "+t.inst;
+  if($("iabar"))$("iabar").querySelector(".tx").innerHTML=t.bar;
+  const a=$("a2hs");if(a)a2Fill(a);}
+function a2Fill(a){const t=IT_();a.innerHTML='<button class="x" type="button" aria-label="'+t.close+'">×</button><h4>'+t.h+'</h4><ol>'
+  +'<li><span class="n">1</span><span class="ic">'+ISV.share+'</span><span>'+t.s1+'</span></li>'
+  +'<li><span class="n">2</span><span class="ic">'+ISV.plus+'</span><span>'+t.s2+'</span></li>'
+  +'<li><span class="n">3</span><span class="ic t">'+t.add+'</span><span>'+t.s3+'</span></li></ol><span class="dn" aria-hidden="true">'+ISV.down+'</span>';
+  a.querySelector(".x").addEventListener("click",()=>{try{localStorage.setItem("destin_a2hs_until",String(Date.now()+7*864e5));}catch(e){}a.remove();});}
+const A2K="destin_a2hs_until";let a2Done=false;
+function a2Show(){if(a2Done||STANDALONE||!IOS_SAFARI)return;let u=0;try{u=+localStorage.getItem(A2K)||0;}catch(e){}if(Date.now()<u)return;
+  if($("consent")){setTimeout(a2Show,1500);return;}
+  a2Done=true;const a=document.createElement("div");a.id="a2hs";a.setAttribute("role","dialog");a2Fill(a);document.body.appendChild(a);track("a2hs_ios_shown");}
+if(!STANDALONE){
+  window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();bip=e;$("instbtn").hidden=false;});
+  $("instbtn").addEventListener("click",async()=>{if(!bip)return;track("install_click");bip.prompt();try{await bip.userChoice;}catch(e){}bip=null;$("instbtn").hidden=true;});
+  window.addEventListener("appinstalled",()=>{$("instbtn").hidden=true;bip=null;});
+  if(INAPP){const b=document.createElement("div");b.id="iabar";b.setAttribute("role","note");
+    b.innerHTML='<span class="ar" aria-hidden="true">'+ISV.ur+'</span><span class="tx"></span><button class="x" type="button" aria-label="×">×</button>';
+    document.querySelector("header").before(b);b.querySelector(".x").addEventListener("click",()=>b.remove());track("inapp_bar");}
+}else{$("playnow").remove();}
+// 苹果 Safari：第一次摇完签后从底部弹出（关掉 7 天内不弹）
+const _showQianA=showQian;showQian=function(s){_showQianA(s);if(s===true)setTimeout(a2Show,2500);};
+const _applyLangA=applyLang;applyLang=function(){_applyLangA();if($("pntx"))instLang();};
+if($("pntx"))instLang();
 // 启动
 ckLang();luckyAll();
 {const c=ckGet();if(c==="y"){gaLoad();track("app_open");}else if(c!=="n"&&!/X{4}/.test(GA_ID)){setTimeout(ckShow,RM?0:2600);}}
