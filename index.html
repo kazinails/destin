@@ -185,6 +185,8 @@ footer{font-size:13px}
 /*LONG-CSS-END*/
 
 /*PUB-CSS*/
+#qmot{display:none!important}
+#tube{cursor:pointer;-webkit-tap-highlight-color:transparent}
 #splash{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:radial-gradient(circle at 35% 30%,#3a2116,#0e0705);transition:opacity .45s}
 #splash.out{opacity:0;pointer-events:none}
 #splash .stars{position:absolute;inset:0}#splash .stars svg{width:100%;height:100%}
@@ -912,7 +914,7 @@ const CK="destin_consent";
 function ckGet(){try{return localStorage.getItem(CK);}catch(e){return null;}}
 function ckSet(v){try{localStorage.setItem(CK,v);}catch(e){}}
 let gaOn=false;
-function gaLoad(){if(gaOn||/X{4}/.test(GA_ID))return;gaOn=true;
+function gaLoad(){if(gaOn)return;gaOn=true;
   window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments);};
   gtag("js",new Date());gtag("config",GA_ID,{allow_google_signals:false,allow_ad_personalization_signals:false});
   const s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id="+GA_ID;document.head.appendChild(s);}
@@ -1007,9 +1009,24 @@ if(!STANDALONE){
 const _showQianA=showQian;showQian=function(s){_showQianA(s);if(s===true)setTimeout(a2Show,2500);};
 const _applyLangA=applyLang;applyLang=function(){_applyLangA();if($("pntx"))instLang();};
 if($("pntx"))instLang();
+// 摇签修复（Claire 11-27）：电脑点按钮或点签筒一定出签；没选主题默认「爱情」；手机晃和点按钮都行，苹果第一次点按钮时顺便要动作权限，拒了照样点着摇
+const COARSE=!!(window.matchMedia&&matchMedia("(pointer:coarse)").matches);
+UI.qhint=COARSE?["Pense à ta question, puis secoue ton téléphone ou touche « Secouer le tube ».","心里想着问题，然后晃一晃手机，或点「摇签」。"]
+  :["Pense à ta question, choisis un thème, puis clique sur « Secouer le tube » ou sur le tube.","心里想着问题，选一项，再点「摇签」或点签筒。"];
+UI.qpick=UI.qhint;
+$("qmot").style.display="none";$("qmot").classList.add("hide");$("qmoth").classList.add("hide");applyLang();
+let askedMo=false;
+$("qgo").removeEventListener("click",drawQian);
+const _drawQianF=drawQian;drawQian=function(){
+  if(!qTopic&&!dget().qian){qTopic=QTOP[0][0];renderTopics();}
+  if(!askedMo&&typeof DeviceMotionEvent!=="undefined"&&typeof DeviceMotionEvent.requestPermission==="function"){askedMo=true;
+    try{DeviceMotionEvent.requestPermission().then(r=>{if(r==="granted")enableMotion();}).catch(()=>{});}catch(e){}}
+  _drawQianF();};
+$("qgo").addEventListener("click",()=>drawQian());
+$("tube").addEventListener("click",()=>drawQian());
 // 启动
 ckLang();luckyAll();
-{const c=ckGet();if(c==="y"){gaLoad();track("app_open");}else if(c!=="n"&&!/X{4}/.test(GA_ID)){setTimeout(ckShow,RM?0:2600);}}
+{const c=ckGet();if(c==="y"){gaLoad();track("app_open");}else if(c!=="n"){setTimeout(ckShow,RM?0:2600);}}
 // 离线缓存
 if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost"||location.hostname==="127.0.0.1")){window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));}
 </script>
