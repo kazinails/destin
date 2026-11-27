@@ -262,7 +262,7 @@ footer{font-size:13px}
 #qres.qfade{animation:qfi .7s ease both}
 @keyframes qfi{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){#qres.qfade{animation:none}}
-
+.almgist{text-align:center;font-size:15px;margin:2px 0 8px;font-style:italic}#alm.fr .yj>div{flex-direction:column;gap:6px}#alm.fr .yj .w{flex-direction:column;gap:2px}#alm.fr .yj .bd{width:auto;height:auto;padding:4px 12px;border-radius:999px;font-size:14px;white-space:nowrap;line-height:1.2}
     .tubewrap{height:375px;align-items:flex-end}
     .tube{width:150px;height:285px}
     .tube svg.qt{display:block;width:150px;height:285px;position:relative;z-index:1;overflow:visible}
@@ -1544,6 +1544,74 @@ function qFace(){const d=dget().qian,q=d&&QIAN.find(x=>x.n===d.n);if(!q)return;
   const n=$("qn").firstChild;if(n&&n.nodeType===3)n.textContent=Z()?(qName(q)+(q.ganzhi?" · "+q.ganzhi:"")):("N° "+q.n);
   if(Z())$("stick").textContent=qName(q);}
 const _applyLangZ=applyLang;applyLang=function(){_applyLangZ();qFace();};
+
+// ===== 黄历（⑮ 11-27，Alex 选方案 A）：不再依赖外部万年历库，全部在手机里算，不联网。
+// 原文依据：《玉匣记》「十二月建」（正月建寅……）、「十二建星」（建除满平定执破危成收开闭，「平、成、开、危最吉；定、除次吉；破大凶」）。
+// 原文按年起建（「子年，子上起建」）、论方位；用于每日是常见通行用法，吉凶倾向借用原文。
+// 常见通行做法（非《玉匣记》原文，流派细节略有差别）：节气月以「节」交接；本月月建那天为「建」，顺排；六冲；三合煞方；时辰黄道黑道（青龙起法）。
+// 节气：按太阳视黄经计算（低精度天文公式，误差约十几分钟），以北京时间定日。
+const ALM_STARS=[
+{"zh": "建", "fr": "Commencement", "gist_zh": "开始之日：适合起头，不急着收尾。", "gist_fr": "Jour de départ : idéal pour te lancer, pas pour tout boucler.", "yi_zh": ["开始一件一直想做的小事", "去一个没去过的街区走走", "写下这个月想做的事"], "yi_fr": ["Commencer un petit projet qui te tient à cœur", "Te promener dans un quartier que tu ne connais pas", "Écrire ta liste d'envies du mois"], "ji_zh": ["一天之内想把事全做完", "把让你开心的事拖到明天", "一直等别人先开口"], "ji_fr": ["Vouloir tout boucler le même jour", "Remettre à demain ce qui te fait envie", "Attendre que les autres fassent le premier pas"]},
+{"zh": "除", "fr": "Tri", "gist_zh": "清理之日：扔掉旧的，给新的留位置。", "gist_fr": "Jour de tri : on se débarrasse de l'ancien pour faire de la place.", "yi_zh": ["整理衣柜", "清理手机里的照片和应用", "和一个旧习惯说再见"], "yi_fr": ["Trier ton armoire", "Faire le ménage dans les photos et applis de ton téléphone", "Dire au revoir à une vieille habitude"], "ji_zh": ["往家里添一堆新东西", "反复想以前的争吵", "开始一个大工程"], "ji_fr": ["Remplir la maison de nouvelles choses", "Ressasser une vieille dispute", "Te lancer dans un grand chantier"]},
+{"zh": "满", "fr": "Plénitude", "gist_zh": "丰满之日：好好享受，但别贪多。", "gist_fr": "Jour de plénitude : profite, sans trop en vouloir.", "yi_zh": ["请朋友来吃饭", "感谢一位帮过你的人", "慢慢吃一顿好饭"], "yi_fr": ["Inviter des amis à dîner", "Remercier quelqu'un qui t'a donné un coup de main", "Savourer un bon repas sans te presser"], "ji_zh": ["做太多、说太多", "和别人比来比去", "把日程排得满满的"], "ji_fr": ["Trop en faire, trop en dire", "Te comparer aux autres", "Remplir ton agenda à ras bord"]},
+{"zh": "平", "fr": "Équilibre", "gist_zh": "平顺之日：事情顺，心也平，是好日子。", "gist_fr": "Jour d'équilibre : tout roule et l'esprit est serein, c'est une belle journée.", "yi_zh": ["温和地解开一个小误会", "整理书桌", "安静地散散步"], "yi_fr": ["Dissiper un petit malentendu avec douceur", "Ranger ton bureau", "Faire une promenade tranquille"], "ji_zh": ["卷进别人的争执", "一会儿一个主意", "打乱自己的节奏"], "ji_fr": ["Prendre parti dans la dispute des autres", "Changer d'avis toutes les cinq minutes", "Bousculer ton propre rythme"]},
+{"zh": "定", "fr": "Stabilité", "gist_zh": "安定之日：适合把事情定下来。", "gist_fr": "Jour stable : bon pour fixer les choses.", "yi_zh": ["定下一个重要的约会", "做一个拖了很久的决定", "安排好这一周"], "yi_fr": ["Fixer un rendez-vous important", "Prendre une décision que tu repoussais", "Organiser ta semaine"], "ji_zh": ["一时冲动说走就走", "什么都推翻重来", "没想清楚就答应"], "ji_fr": ["Partir sur un coup de tête", "Tout remettre en question", "Promettre sans réfléchir"]},
+{"zh": "执", "fr": "Persévérance", "gist_zh": "坚持之日：把手上的事做完，先别开始新的事。", "gist_fr": "Jour de persévérance : on finit ce qui est en cours.", "yi_zh": ["把开了头的事做完", "坚持一个好习惯", "整理文件和信件"], "yi_fr": ["Finir ce que tu as commencé", "Garder une bonne habitude", "Ranger tes papiers et ton courrier"], "ji_zh": ["吵架时硬顶", "开始一个新计划", "把心爱的东西借出去"], "ji_fr": ["T'entêter dans une dispute", "Lancer un nouveau projet", "Prêter tes affaires préférées"]},
+{"zh": "破", "fr": "Rupture", "gist_zh": "破旧之日：适合戒掉坏习惯，别的事缓一缓。", "gist_fr": "Jour de rupture : bon pour rompre avec une mauvaise habitude, le reste peut attendre.", "yi_zh": ["戒掉一个小坏习惯", "扔掉已经坏了的东西", "给自己放个小假"], "yi_fr": ["Lâcher une petite mauvaise habitude", "Jeter ce qui est cassé", "T'accorder une petite pause"], "ji_zh": ["开始重要的事", "办大的庆祝", "进行紧张的谈话"], "ji_fr": ["Commencer quelque chose d'important", "Organiser une grande fête", "Avoir une discussion tendue"]},
+{"zh": "危", "fr": "Hauteur", "gist_zh": "登高之日：好日子，站高一点看远一点，做事细心就好。", "gist_fr": "Jour de hauteur : une belle journée pour voir loin, en avançant avec attention.", "yi_zh": ["站高一点看问题", "先想清楚再动手", "问候一位很久没联系的亲友"], "yi_fr": ["Prendre du recul sur les choses", "Réfléchir avant d'agir", "Prendre des nouvelles d'un proche perdu de vue"], "ji_zh": ["冒不必要的险", "急急忙忙", "到处说自己的计划"], "ji_fr": ["Prendre des risques inutiles", "Te précipiter", "Raconter tes projets à tout le monde"]},
+{"zh": "成", "fr": "Accomplissement", "gist_zh": "成事之日：适合把事做成，是好日子。", "gist_fr": "Jour d'accomplissement : idéal pour mener une chose à son terme.", "yi_zh": ["完成一件事", "庆祝一个小成功", "接受一个邀请"], "yi_fr": ["Terminer un projet", "Fêter une réussite, même petite", "Dire oui à une invitation"], "ji_zh": ["快完成时放弃", "为小事争", "一个人闷着"], "ji_fr": ["Abandonner juste avant la fin", "Te disputer pour des détails", "Rester dans ton coin"]},
+{"zh": "收", "fr": "Récolte", "gist_zh": "收获之日：收拾、回顾，把成果收好。", "gist_fr": "Jour de récolte : on range, on fait le bilan, on savoure ce qui est acquis.", "yi_zh": ["回顾这一周", "拿回借出去的东西", "收拾柜子"], "yi_fr": ["Faire le bilan de ta semaine", "Récupérer ce que tu as prêté", "Ranger tes placards"], "ji_zh": ["东一下西一下", "开始新计划", "熬夜"], "ji_fr": ["Te disperser", "Commencer un nouveau projet", "Te coucher trop tard"]},
+{"zh": "开", "fr": "Ouverture", "gist_zh": "开启之日：适合开始新事、认识新人，是好日子。", "gist_fr": "Jour d'ouverture : idéal pour du nouveau et de nouvelles rencontres.", "yi_zh": ["开始一件新的事", "认识新朋友", "开窗通通风"], "yi_fr": ["Commencer quelque chose de nouveau", "Rencontrer de nouvelles personnes", "Ouvrir grand les fenêtres"], "ji_zh": ["整天闷在家里", "拒绝一个好主意", "一直想着过去"], "ji_fr": ["Ne pas mettre le nez dehors de la journée", "Dire non à une bonne idée", "Ruminer le passé"]},
+{"zh": "闭", "fr": "Repos", "gist_zh": "收心之日：慢下来，留时间给自己。", "gist_fr": "Jour de repos : on ralentit et on prend du temps pour soi.", "yi_zh": ["留一点时间给自己", "读一本好书", "把手上的事收个尾"], "yi_fr": ["Prendre du temps pour toi", "Lire un bon livre", "Clore tranquillement ce qui est en cours"], "ji_zh": ["开始新的事", "参加很大的聚会", "做重大决定"], "ji_fr": ["Commencer quelque chose de nouveau", "Aller à une grosse soirée", "Prendre une grande décision"]}
+];
+const JIE_ZH=["小寒","立春","惊蛰","清明","立夏","芒种","小暑","立秋","白露","寒露","立冬","大雪"];
+const JIE_FR=["Petit froid","Début du printemps","Réveil des insectes","Pure clarté","Début de l'été","Épis barbus","Petite chaleur","Début de l'automne","Rosée blanche","Rosée froide","Début de l'hiver","Grande neige"];
+function almSunLon(ms){const T=(ms/864e5+2440587.5-2451545)/36525,r=Math.PI/180;
+  const L0=280.46646+36000.76983*T+.0003032*T*T,M=(357.52911+35999.05029*T-.0001537*T*T)*r;
+  const C=(1.914602-.004817*T-.000014*T*T)*Math.sin(M)+(.019993-.000101*T)*Math.sin(2*M)+.000289*Math.sin(3*M);
+  const lon=L0+C-.00569-.00478*Math.sin((125.04-1934.136*T)*r);return ((lon%360)+360)%360;}
+// 第 m 个月（0=1 月）的「节」：太阳到达 285+30m 度的时刻 → 返回北京时间的日期（UTC 毫秒，当天 0 点）
+function almJie(y,m){const tg=(285+30*m)%360,d=x=>{let v=almSunLon(x)-tg;v=((v+540)%360)-180;return v;};
+  let a=Date.UTC(y,m,1)-8*36e5,b=Date.UTC(y,m,12)-8*36e5;for(let i=0;i<50;i++){const c=(a+b)/2;if(d(c)<0)a=c;else b=c;}
+  const bj=new Date(b+8*36e5);return Date.UTC(bj.getUTCFullYear(),bj.getUTCMonth(),bj.getUTCDate());}
+function almDay(dt){ // dt：本地日期（年月日）
+  const y=dt.getFullYear(),m=dt.getMonth(),day=Date.UTC(y,m,dt.getDate());
+  let jm=m,jy=y,jd=almJie(y,m);if(day<jd){jm=m-1;if(jm<0){jm=11;jy=y-1;}jd=almJie(jy,jm);}
+  const mz=(jm+1)%12; // 小寒→丑 … 大雪→子
+  const gzi=((Math.round((day-Date.UTC(1949,9,1))/864e5)%60)+60)%60; // 1949-10-01 甲子日
+  const dz=gzi%12,lc=almJie(y,1),yy=day<lc?y-1:y,ygz=((yy-4)%60+60)%60;
+  return {gzi,dz,mz,star:(dz-mz+12)%12,jie:jm,since:Math.round((day-jd)/864e5)+1,ygz,ysx:ygz%12,chong:(dz+6)%12,sha:dz%4};
+}
+const ALM_SHA_ZH=["南","东","北","西"],ALM_SHA_FR=["le Sud","l'Est","le Nord","l'Ouest"];
+// 时辰黄道黑道：青龙起于（子午日申、丑未日戌、寅申日子、卯酉日寅、辰戌日辰、巳亥日午），顺排十二神
+const ALM_GOD_LUCK=[1,1,0,0,1,1,0,1,0,0,1,0];
+function almHourLuck(dz,hz){const start=[8,10,0,2,4,6][dz%6];return ALM_GOD_LUCK[(hz-start+12)%12];}
+const gz60=i=>GAN[i%10]+ZHI[i%12];
+const ALM_FEM={"羊":1};const almDe=sx=>(ALM_FEM[sx]?"de la ":"du ")+ZOD_FR[sx],almLe=sx=>(ALM_FEM[sx]?"la ":"le ")+ZOD_FR[sx];
+UI.hl=["Almanach chinois du jour","今日黄历"];
+UI.yiw=["À faire","宜"];UI.jiw=["À éviter","忌"];
+UI.hrs=["Heures du jour (favorable / calme)","今日时辰（吉 / 普通）"];
+UI.hlnote=["Calculé sur ton téléphone. Les 12 « étoiles du jour » viennent du Yuxia Ji (玉匣記) ; les conseils sont une lecture moderne et ludique. Vert = heure favorable. Pour le divertissement uniquement.","在手机里计算：十二建星出自《玉匣记》，宜忌是现代的轻松解读。绿色是吉时。仅供娱乐。"];
+renderAlmanac=function(){
+  const zh=Z(),n=new Date(),a=almDay(n),s=ALM_STARS[a.star];$("alm").classList.remove("hide");$("alm").classList.toggle("fr",!zh);
+  $("ld").textContent=zh?("今日 · "+s.zh+"日"):("Jour « "+s.fr+" » · "+s.zh);
+  $("ls").textContent=zh?(gz60(a.ygz)+"年（属"+ZHI_SX[a.ysx]+"） · "+gz60(a.gzi)+"日 · "+JIE_ZH[a.jie]+"第 "+a.since+" 天")
+    :("Année "+gz60(a.ygz)+" "+almDe(ZHI_SX[a.ysx])+" · jour "+gz60(a.gzi)+" · "+a.since+(a.since===1?"er":"e")+" jour de la période « "+JIE_FR[a.jie]+" » ("+JIE_ZH[a.jie]+")");
+  let g=$("almgist");if(!g){g=document.createElement("p");g.id="almgist";g.className="almgist";$("alm").querySelector(".lunar").after(g);}
+  g.textContent=zh?s.gist_zh:s.gist_fr;
+  const fill=(id,arr)=>{const e=$(id);e.innerHTML="";arr.forEach(w=>{const x=document.createElement("span");x.textContent=w;e.appendChild(x);});};
+  fill("hy",zh?s.yi_zh:s.yi_fr);fill("hj",zh?s.ji_zh:s.ji_fr);
+  const cz=ZHI_SX[a.chong];
+  $("cs").textContent=zh?("冲"+cz+" · 方位："+ALM_SHA_ZH[a.sha]+"边今天少折腾（属"+cz+"的朋友今天放慢一点就好）")
+    :("Jour en tension avec "+almLe(cz)+" : si c'est ton signe, prends ton temps aujourd'hui. Direction moins favorable aujourd'hui : "+ALM_SHA_FR[a.sha]+".");
+  const hrs=$("hrs");hrs.innerHTML="";const hNow=n.getHours();
+  for(let i=0;i<12;i++){const s0=i===0?23:i*2-1,isNow=i===0?(hNow===23||hNow===0):(hNow>=s0&&hNow<s0+2),lk=almHourLuck(a.dz,i);
+    const d=document.createElement("div");d.className="hr"+(lk?" ji":"")+(isNow?" now":"");d.innerHTML="<b></b><span></span><br><span></span>";
+    d.children[0].textContent=zh?(ZHI[i]+"时"):ZOD_FR[ZHI_SX[i]];d.children[1].textContent=String(s0).padStart(2,"0")+"–"+String((s0+2)%24).padStart(2,"0");
+    d.children[3].textContent=zh?(lk?"吉":"普通"):(lk?"favorable":"calme");hrs.appendChild(d);}
+  document.querySelectorAll("#alm [data-t]").forEach(e=>{e.innerHTML=t(e.dataset.t);});
+};
+renderAlmanac();
 
 // 启动
 ckLang();luckyAll();
