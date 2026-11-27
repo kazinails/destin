@@ -221,7 +221,6 @@ footer{font-size:13px}
 .lucky .sw{flex:none;width:44px;height:44px;border-radius:50%;box-shadow:inset 0 0 0 2px rgba(255,255,255,.5),0 0 0 1px var(--gold)}
 .lucky .tx{flex:1;min-width:0;font-size:14px;line-height:1.45}
 .lucky .tx b{display:block;color:var(--accent);font-size:13px;letter-spacing:.05em}
-.lucky a{color:var(--ink);font-weight:700;text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:3px}
 #consent{position:fixed;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:80;max-width:456px;margin:0 auto;background:var(--card);color:var(--ink);border:1px solid var(--gold);border-radius:14px;padding:14px 14px 12px;box-shadow:0 8px 28px rgba(40,20,10,.25);font-size:13px;line-height:1.5}
 #consent p{margin:0 0 10px}
 #consent .ckrow{display:flex;gap:10px}
@@ -909,24 +908,23 @@ function ckLang(){const z=Z();if($("cktx"))$("cktx").textContent=z?CKT.zh:CKT.fr
   if($("ckno")){$("ckno").textContent=z?"拒绝 · Refuser":"Refuser";$("ckyes").textContent=z?"同意 · Accepter":"Accepter";}
   $("ckopen").textContent=z?"统计设置（Cookies）":"Cookies · mesure d'audience";}
 $("ckopen").addEventListener("click",ckShow);
-// ===== 今日幸运颜色（商品已在公开网页核对：team/runs/20261127-web-prodfacts-01）
+// ===== 今日幸运颜色（Claire 11-27：只留颜色块+颜色名，不放商品、不放网站链接）
 const LUCK=[
- ["#9b1b30","红宝石红","Rouge rubis","Rubis Royal","fr/press-on-nails/133-rubis-royal.html"],
- ["#c9a23a","帝王金","Or impérial","Or Royal","fr/press-on-nails/239-or-royal.html"],
- ["#2f7a5b","冰翠绿","Vert émeraude","Émeraude Givrée","fr/press-on-nails/300-emeraude-givree-press-on-nails-verts-flocons.html"],
- ["#5fb3c6","湖水蓝","Bleu lagon","Lagon Clair","fr/press-on-nails/262-lagon-clair.html"],
- ["#a58bc4","丁香紫","Lilas","Lilas Noble","fr/press-on-nails/172-lilas-noble.html"],
- ["#e4b3b0","缎面粉","Rose satiné","Rosé Satin","fr/press-on-nails/27-rose-satin.html"],
- ["#7a5238","咖啡棕","Brun café","Brillance Café","fr/press-on-nails/144-brillance-cafe.html"],
- ["#6d1f2f","酒红","Bordeaux","Rosé Bordeaux","fr/press-on-nails/68-rose-bordeaux.html"],
- ["#2b2f5c","星夜蓝","Bleu nuit","Nébuleuse","fr/press-on-nails/134-nebuleuse.html"],
- ["#d9b26a","香槟金","Doré champagne","Coup d'Or","fr/press-on-nails/174-coup-dor-.html"]];
+ ["#9b1b30","红宝石红","Rouge rubis"],
+ ["#c9a23a","帝王金","Or impérial"],
+ ["#2f7a5b","冰翠绿","Vert émeraude"],
+ ["#5fb3c6","湖水蓝","Bleu lagon"],
+ ["#a58bc4","丁香紫","Lilas"],
+ ["#e4b3b0","缎面粉","Rose satiné"],
+ ["#7a5238","咖啡棕","Brun café"],
+ ["#6d1f2f","酒红","Bordeaux"],
+ ["#2b2f5c","星夜蓝","Bleu nuit"],
+ ["#d9b26a","香槟金","Doré champagne"]];
 function dayNum(){const n=new Date();return Math.floor(Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())/864e5);}
 function lucky(where,salt){const box=$(where);if(!box)return;let el=box.querySelector(".lucky");
   if(!el){el=document.createElement("div");el.className="lucky";const ag=where==="out"?$("again"):null;if(ag)box.insertBefore(el,ag);else box.appendChild(el);}
   const L=LUCK[((dayNum()*7+(salt|0))%LUCK.length+LUCK.length)%LUCK.length],z=Z();
-  const url="https://kazinails.com/"+L[4]+"?utm_source=destin&utm_medium=app&utm_campaign=lucky_color";
-  el.innerHTML='<span class="sw" style="background:'+L[0]+'"></span><span class="tx"><b>'+(z?"今日幸运颜色":"Ta couleur porte-bonheur du jour")+'</b>'+(z?L[1]:L[2])+(z?" · 配一款 KAZINAILS 穿戴甲：":" · à porter avec les press-on nails KAZINAILS ")+'<a href="'+url+'" target="_blank" rel="noopener" data-lucky="'+L[3]+'">'+L[3]+'</a></span>';}
+  el.innerHTML='<span class="sw" style="background:'+L[0]+'"></span><span class="tx"><b>'+(z?"今日幸运颜色":"Ta couleur porte-bonheur du jour")+'</b>'+(z?L[1]:L[2])+'</span>';}
 function luckyAll(){
   if(!$("res").classList.contains("hide"))lucky("res",ME&&ME.i!=null?ME.i:1);
   const dq=dget().qian;if(dq&&!$("qres").classList.contains("hide"))lucky("qres",dq.n);
@@ -948,7 +946,6 @@ TABS.forEach(x=>$("t-"+x).addEventListener("click",()=>track("tab_view",{tab:x})
 // 加到桌面
 window.addEventListener("appinstalled",()=>track("app_installed"));
 // 点去网站
-document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest('a[href*="kazinails.com"]');if(a)track("outbound_click",{link_url:a.href.split("?")[0],item:a.dataset.lucky||""});});
 // 启动
 ckLang();luckyAll();
 {const c=ckGet();if(c==="y"){gaLoad();track("app_open");}else if(c!=="n"&&!/X{4}/.test(GA_ID)){setTimeout(ckShow,RM?0:2600);}}
