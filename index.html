@@ -501,7 +501,7 @@ function renderDeco(wx){
   });
 }
 function reveal(quiet){
-  const v=$("bd").value; if(!/^\d{4}-\d{2}-\d{2}$/.test(v))return;
+  const v=$("bd").value; if(!/^\d{4}-\d{2}-\d{2}$/.test(v)){const b=$("bd");b.style.outline="2px solid #c2412c";b.scrollIntoView({block:"center"});b.focus();let m=$("bdmsg");if(!m){m=document.createElement("p");m.id="bdmsg";m.className="small";m.style.color="#c2412c";b.after(m);}m.textContent=document.documentElement.lang==="zh"?"请先填写出生日期":"Indique d\u2019abord ta date de naissance";return;} {const b=$("bd"),m=$("bdmsg");b.style.outline="";if(m)m.remove();}
   const [y,m,d]=v.split("-").map(Number); if(y<1901||y>2100)return;
   const r=yearIndex(y,m,d), c=DATA.chars[r.i], z=r.i%12;
   ME={...c,i:r.i,z,bd:v};
