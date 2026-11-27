@@ -1088,9 +1088,15 @@ function qZoom(q,done){
   const tl=[...q.title_zh].length,fN=Math.round(H*.042),fT=Math.round(Math.min(W*.56,H*.44/tl)),fL=Math.round(H*.046);
   const side=Z()?(q.ganzhi+" · 六十甲子签"):("N° "+q.n+" · "+q.title_fr+" · "+(LV_FR[q.level]||q.level));
   ov.innerHTML='<div class="qbig" style="width:'+W+'px;height:'+H+'px;padding:'+Math.round(H*.1)+'px 0 '+Math.round(H*.05)+'px">'
-   +'<div class="qb-n" style="font-size:'+fN+'px">'+vt(qName(q))+'</div>'
+   +(Z()?('<div class="qb-n" style="font-size:'+fN+'px">'+vt(qName(q))+'</div>'
    +'<div class="qb-t" style="font-size:'+fT+'px;margin:'+Math.round(fT*.2)+'px 0">'+vt(q.title_zh)+'</div>'
-   +'<div class="qb-l" style="font-size:'+fL+'px;padding:'+Math.round(fL*.25)+'px '+Math.round(fL*.18)+'px">'+vt(q.level+'签')+'</div></div>'
+   +'<div class="qb-l" style="font-size:'+fL+'px;padding:'+Math.round(fL*.25)+'px '+Math.round(fL*.18)+'px">'+vt(q.level+'签')+'</div>')
+   :(()=>{/* 法语签面：N° 竖排法语签名 吉凶，字竖着转 90 度 */
+     const lf=LV_FR[q.level]||q.level,tf=q.title_fr||"",fn=Math.round(Math.min(fN,W*.3)),ft=Math.round(Math.min(W*.42,H*.62/Math.max(8,tf.length*.52))),fl=Math.round(Math.min(W*.3,H*.2/Math.max(5,lf.length*.55)));
+     return '<div class="qb-n" style="font-size:'+fn+'px;font-weight:700;font-family:Georgia,serif;white-space:nowrap">N°&nbsp;'+q.n+'</div>'
+     +'<div class="qb-t" style="font-size:'+ft+'px;margin:'+Math.round(ft*.3)+'px 0;writing-mode:vertical-rl;font-family:Georgia,serif;font-weight:700;line-height:1.1;max-height:'+Math.round(H*.62)+'px;text-align:center">'+esc(tf)+'</div>'
+     +'<div class="qb-l" style="font-size:'+fl+'px;padding:'+Math.round(fl*.5)+'px '+Math.round(fl*.25)+'px;writing-mode:vertical-rl;font-family:Georgia,serif;font-weight:700;white-space:nowrap">'+esc(lf)+'</div>';})())
+   +'</div>'
    +'<div class="qside"></div>';
   ov.querySelector(".qside").textContent=side;
   document.body.appendChild(ov);setTimeout(()=>{$("stick").style.visibility="hidden";},40);const big=ov.querySelector(".qbig");
