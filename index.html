@@ -552,6 +552,7 @@ function finish(){
   else html=(H.full?block(A+H.full.use.pos,H.full.use):block(A+(zh?Zh.name+"卦卦辞":"le jugement de "+Zh.name),judg(Zh)));
   if(H.full) html+=block((zh?"象辞（":"Image (")+H.name+(zh?"）":")"),H.full.image);
   $("rd").innerHTML=html;
+  if(!ME){$("foryou").textContent=zh?"想看专门给你的话，先在「属相」里填生日。":"Pour un message rien que pour toi, entre ta date de naissance dans « Animal ».";$("out").classList.remove("hide");return;}
   const tw=TRI_WX[H.up], r=rel(ME.wuxing,tw), a=wxn(tw), b=wxn(ME.wuxing);
   const FY=zh?{same:"上卦属"+a+"，和你一样：你在自己的地盘上。",shengwo:"上卦的"+a+"生你的"+b+"：有人在帮你。",wosheng:"你的"+b+"生上卦的"+a+"：你付出很多，留点力气。",woke:"你的"+b+"克上卦的"+a+"：局面在你手里。",kewo:"上卦的"+a+"克你的"+b+"：慢慢来，有耐心。"}
    :{same:"Le trigramme du haut est "+a+", comme toi : tu es dans ton élément.",shengwo:"Le "+a+" du trigramme du haut nourrit ton "+b+" : on te soutient.",wosheng:"Ton "+b+" nourrit le "+a+" du trigramme : tu donnes beaucoup, garde des forces.",woke:"Ton "+b+" maîtrise le "+a+" du trigramme : la situation est entre tes mains.",kewo:"Le "+a+" du trigramme met ton "+b+" au défi : avance avec patience."};
