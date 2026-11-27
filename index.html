@@ -1519,13 +1519,13 @@ function qZoom(q,done){
    +'<div class="qb-l" style="font-size:'+fL+'px;padding:'+Math.round(fL*.25)+'px '+Math.round(fL*.18)+'px">'+vt(q.level+'签')+'</div></div>'
    +'<div class="qside"></div>';
   ov.querySelector(".qside").textContent=side;
-  if(!Z()){ // 法语签面：上 N° X 横排，中 法语签题竖排，下 红块 法语吉凶竖排（全用 textContent，不拼 HTML）
-    const lv=LV_FR[q.level]||q.level,tf=q.title_fr||"",lw=Math.max(...lv.split(" ").map(w=>w.length)),fL2=Math.round(Math.min(W*.2,H*.2/(lw*.6)));
-    const lH=Math.round(fL2*lw*.62+fL2),Ht=Math.round(H*.6-lH-fL2),fT2=Math.round(Math.min(W*.24,3*Ht/(tf.length*.52),Ht/(Math.max(...tf.split(" ").map(w=>w.length))*.62)));
+  if(!Z()){ // 法语签面（对齐线上：N° 小字、签题竖排不超出、吉凶一列不分两列）：上 N° X 横排，中 法语签题竖排，下 红块 法语吉凶竖排（全用 textContent，不拼 HTML）
+    const lv=LV_FR[q.level]||q.level,tf=q.title_fr||"",fL2=Math.round(Math.min(W*.2,H*.24/(lv.length*.56)));
+    const lH=Math.round(fL2*lv.length*.6+fL2),Ht=Math.round(H*.6-lH-fL2),fT2=Math.round(Math.min(W*.24,3*Ht/(tf.length*.52),Ht/(Math.max(...tf.split(" ").map(w=>w.length))*.62)));
     const nE=ov.querySelector(".qb-n"),tE=ov.querySelector(".qb-t"),lE=ov.querySelector(".qb-l");
-    nE.textContent="N° "+q.n;nE.style.cssText="font-size:"+Math.round(W*.26)+"px;font-family:Georgia,serif;font-weight:700;white-space:nowrap";
+    nE.textContent="N° "+q.n;nE.style.cssText="font-size:"+Math.round(W*.17)+"px;font-family:Georgia,serif;font-weight:700;white-space:nowrap";
     tE.textContent=tf;tE.style.cssText="font-size:"+fT2+"px;writing-mode:vertical-rl;font-family:Georgia,serif;font-weight:700;line-height:1.1;max-height:"+Ht+"px;white-space:normal;text-align:center";
-    lE.textContent=lv;lE.style.cssText+=";font-size:"+fL2+"px;writing-mode:vertical-rl;font-family:Georgia,serif;font-weight:700;white-space:normal;line-height:1.05;max-height:"+lH+"px;padding:"+Math.round(fL2*.4)+"px "+Math.round(fL2*.3)+"px";}
+    lE.textContent=lv;lE.style.cssText+=";font-size:"+fL2+"px;writing-mode:vertical-rl;font-family:Georgia,serif;font-weight:700;white-space:nowrap;line-height:1.05;padding:"+Math.round(fL2*.4)+"px "+Math.round(fL2*.3)+"px";}
   document.body.appendChild(ov);setTimeout(()=>{$("stick").style.visibility="hidden";},40);const big=ov.querySelector(".qbig");
   let fin=false;const end=()=>{if(fin)return;fin=true;clearTimeout(tm);ov.classList.remove("on");setTimeout(()=>{ov.remove();$("stick").style.visibility="";},500);done();};
   ov.addEventListener("click",()=>{if(Date.now()-t0>500)end();});
