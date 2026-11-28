@@ -958,7 +958,7 @@ const CKT={fr:"Nous aimerions mesurer l'audience de façon anonyme (Google Analy
 function ckShow(){let b=$("consent");if(!b){b=document.createElement("div");b.id="consent";b.setAttribute("role","dialog");b.setAttribute("aria-live","polite");
   b.innerHTML='<p id="cktx"></p><div class="ckrow"><button class="ghost" id="ckno" type="button">Refuser</button><button id="ckyes" type="button">Accepter</button></div>';
   document.body.appendChild(b);
-  $("ckyes").addEventListener("click",()=>{ckSet("y");b.remove();gaLoad();track("app_open");});
+  $("ckyes").addEventListener("click",()=>{ckSet("y");b.remove();gaLoad();trackOpen();});
   $("ckno").addEventListener("click",()=>{ckSet("n");b.remove();if(gaOn){location.reload();}});}
   ckLang();}
 function ckLang(){const z=Z();if($("cktx"))$("cktx").textContent=z?CKT.zh:CKT.fr;
@@ -1007,6 +1007,8 @@ window.addEventListener("appinstalled",()=>track("app_installed"));
 const UA=navigator.userAgent||"",IOS=/iPhone|iPad|iPod/.test(UA)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1),AND=/Android/.test(UA);
 const INAPP=/FBAN|FBAV|FB_IAB|FB4A|FBIOS|Instagram|musical_ly|Bytedance|TikTok|trill|Messenger/i.test(UA);
 const STANDALONE=(window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||navigator.standalone===true;
+// 从手机桌面图标打开：每次打开另发一次 app_open_home（不带个人信息），用来数多少人装到桌面（Alex 11-28）
+let _openSent=false;function trackOpen(){if(_openSent)return;_openSent=true;track("app_open");if(STANDALONE)track("app_open_home");}
 const IOS_SAFARI=IOS&&!INAPP&&!/CriOS|FxiOS|EdgiOS|OPiOS|GSA\//.test(UA);
 let bip=null;
 const IT={fr:{play:"<b>Gratuit</b> · rien à installer : touche un onglet et joue",inst:"Installer l'appli",
@@ -1619,7 +1621,7 @@ const _revealBD=reveal;reveal=function(q){_revealBD(q);if(ME&&ME.bd){try{localSt
 try{const v=localStorage.getItem("destin_bd");if(v&&/^\d{4}-\d{2}-\d{2}$/.test(v)){$("bd").value=v;const sx=localStorage.getItem("destin_sex");if(sx==="f"||sx==="m")setSex(sx);reveal(true);if(typeof renderDay==="function")renderDay();}}catch(e){}
 // 启动
 ckLang();luckyAll();
-{const c=ckGet();if(c==="y"){gaLoad();track("app_open");}else if(c!=="n"){setTimeout(ckShow,RM?0:2600);}}
+{const c=ckGet();if(c==="y"){gaLoad();trackOpen();}else if(c!=="n"){setTimeout(ckShow,RM?0:2600);}}
 // 离线缓存
 if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost"||location.hostname==="127.0.0.1")){window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));}
 </script>
